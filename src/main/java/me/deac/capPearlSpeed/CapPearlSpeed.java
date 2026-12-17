@@ -1,14 +1,9 @@
 package me.deac.capPearlSpeed;
 
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
+import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,39 +18,20 @@ public class CapPearlSpeed implements ModInitializer {
         ModConfig config = ModConfig.get();
 
         LOGGER.info(
-            "Started with config:\n - ySubtraction: {}\n - minFallDist: {}\n - cancelFall: {}\n - doGroundAttack: {}\n - logCancels: {}",
-            config.ySubtraction, config.minFallDist, config.cancelFall, config.groundAttack, config.logCancels
+            "Started with config:\n - maxSpeed: {}\n - killPearls: {}\n - devMode: {}",
+            config.maxSpeed, config.killPearls, config.devMode
         );
-        if (!config.cancelFall && config.groundAttack) LOGGER.warn("doGroundAttack enabled but requires cancelFallDmg, will be force enabled.");
     }
 
-    public static boolean shouldCancelAttack(ServerPlayer attacker, Entity target) {
-        if (!attacker.getMainHandItem().is(Items.MACE)) return false;
+    public static void handlePearlTick(ThrownEnderpearl pearl) {
+        Vec3 velocity = pearl.getDeltaMovement();
+        double sqrSpeed = velocity.lengthSqr();
+
         ModConfig config = ModConfig.get();
+        if (config.devMode) LOGGER.info("Pearl is at: {}", Math.sqrt(sqrSpeed));
+        if (sqrSpeed < config.sqrMaxSpeed) return;
 
-        ServerLevel world = (ServerLevel) attacker.level();
-
-        BlockPos posBelow = attacker.blockPosition().below(config.ySubtraction);
-        BlockState state = world.getBlockState(posBelow);
-        //boolean isBlockBelow = !state.isAir();
-        //boolean shouldCancel = isBlockBelow && attacker.fallDistance > config.minFallDist;
-
-        // Cleaner nesting + memory usage for next version
-        if (state.isAir() || attacker.fallDistance < config.minFallDist) return false;
-
-        if (config.logCancels) LOGGER.info(
-                "Cancelled attack by {} (uuid {}) falling from {} / {} blocks",
-                attacker.getName().getString(), attacker.getStringUUID(), attacker.fallDistance, config.minFallDist
-        );
-
-        if (config.cancelFall || config.groundAttack) attacker.fallDistance = 0;
-
-        ClientboundBlockUpdatePacket packet = new ClientboundBlockUpdatePacket(posBelow, state);
-        attacker.connection.send(packet);
-
-        if (config.groundAttack) attacker.attack(target);
-
-
-        return true;
+        if (config.killPearls) pearl.remove(Entity.RemovalReason.DISCARDED);
+        else pearl.setDeltaMovement(velocity.normalize().scale(config.maxSpeed));
     }
 }

@@ -3,7 +3,7 @@
   "package": "me.deac.capPearlSpeed.mixin",
   "compatibilityLevel": "${java}",
   "mixins": [
-    "AttackMixin"
+    "PearlMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -13,11 +13,10 @@ public class ModConfig {
     private static final File CONFIG_FILE = new File(FabricLoader.getInstance().getConfigDir().toFile(), "cappearlspeed.json");
     private static ModConfig INSTANCE = new ModConfig();
 
-    public double minFallDist = 5;
-    public int ySubtraction = 1;
-    public boolean cancelFall = false;
-    public boolean groundAttack = false;
-    public boolean logCancels = true;
+    public double maxSpeed = 3;         // Ender pearls below this speed are unaffected, anything over 3 is practically impossible *without* a cannon
+    public boolean killPearls = false;  // How many ticks between speed checks, 20 = 1 second
+    public boolean devMode = false;     // Just logs every pearls speed, keep disabled unless you want to change the max-speed value
+    public transient double sqrMaxSpeed = 9;
 
     public static ModConfig get() {return INSTANCE;}
     public static void load() {
@@ -30,6 +29,8 @@ public class ModConfig {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             INSTANCE = gson.fromJson(reader, ModConfig.class);
             if (INSTANCE == null) {INSTANCE = new ModConfig();}
+            if (INSTANCE.maxSpeed <= 0) INSTANCE.maxSpeed = 3; // Reset maxSpeed to default if 0 or less
+            INSTANCE.sqrMaxSpeed = INSTANCE.maxSpeed*INSTANCE.maxSpeed; // Calculate sqrMaxSpeed
         } catch (IOException e) {
             e.printStackTrace();
         }

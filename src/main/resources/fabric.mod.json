@@ -3,7 +3,7 @@
   "id": "${id}",
   "version": "${version}",
   "name": "${name}",
-  "description": "Will update later",
+  "description": "Caps the speed of pearls",
   "authors": [
     "DeactivatedMan"
   ],
