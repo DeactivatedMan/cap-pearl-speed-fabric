@@ -14,5 +14,4 @@ This plugin limits ender pearls to always be under a certain speed. The cap and 
 ## Config
 `max-speed` - The (roughly) maximum speed a pearl can travel with this plugin   
 `kill-pearl` - Destroys any speeding pearls if enabled   
-`run-every` - How many ticks between speed checks, 20 means one check a second   
 `dev-mode` - Logs every pearl's speed, only enable when tweaking the max speed   
