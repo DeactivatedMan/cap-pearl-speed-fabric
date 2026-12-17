@@ -1,7 +1,11 @@
 package me.deac.capPearlSpeed.mixin;
 
 import me.deac.capPearlSpeed.CapPearlSpeed;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
+//?} else {
+/*import net.minecraft.world.entity.projectile.ThrownEnderpearl;*/
+//?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

@@ -2,7 +2,11 @@ package me.deac.capPearlSpeed;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.world.entity.Entity;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
+//?} else {
+/*import net.minecraft.world.entity.projectile.ThrownEnderpearl;*/
+//?}
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
