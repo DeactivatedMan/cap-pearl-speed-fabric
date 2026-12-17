@@ -1,4 +1,4 @@
-For the Paper version, see **[this repo](https://github.com/DeactivatedMan/cap-pearl-speed-fabric)**
+For the Paper version, see **[this repo](https://github.com/DeactivatedMan/cap-pearl-speed)**
 
 *Note that all showcase GIFs are using a max speed of 0.1, the default max speed will not affect regular thrown pearls*
 
