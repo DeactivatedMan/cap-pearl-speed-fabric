@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Will update later",
+  "authors": [
+    "DeactivatedMan"
+  ],
+  "contact": {
+    "homepage": "https://buymeacoffee.com/deactivatedman",
+    "sources": "https://github.com/DeactivatedMan/cap-pearl-speed-fabric"
+  },
+  "license": "MIT",
+  "icon": "assets/cap-pearl-speed/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "me.deac.capPearlSpeed.CapPearlSpeed"
+    ]
+  },
+  "mixins": [
+    "cap-pearl-speed.mixins.json"
+  ],
+  "accessWidener": "cap-pearl-speed.ct",
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}"
+  }
+}

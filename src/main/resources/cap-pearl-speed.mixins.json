@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "me.deac.capPearlSpeed.mixin",
+  "compatibilityLevel": "${java}",
+  "mixins": [
+    "AttackMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
